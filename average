@@ -1,0 +1,38 @@
+int motorPin = 9;
+int IN1 = 7;
+int IN2 = 8;
+
+void setup() {
+  pinMode(motorPin, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+}
+
+void loop() {
+  // Forward direction
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+
+  // PWM speed control
+  for (int speed = 0; speed <= 255; speed++) {
+    analogWrite(motorPin, speed);
+    delay(20);
+  }
+
+  delay(1000);
+
+  // Stop motor
+  analogWrite(motorPin, 0);
+  delay(1000);
+
+  // Reverse direction
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  analogWrite(motorPin, 150);
+
+  delay(2000);
+
+  // Stop motor
+  analogWrite(motorPin, 0);
+  delay(1000);
+}
